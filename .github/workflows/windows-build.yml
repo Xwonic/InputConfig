@@ -1,0 +1,44 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', '.github/workflows/windows-build.yml']
+  pull_request:
+    paths: ['windows/**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test the core library
+        run: dotnet run --project tests/InputConfig.Core.Tests -c Release
+
+      - name: Publish the app (Windows 11 x64, self-contained)
+        run: dotnet publish src/InputConfig.App/InputConfig.App.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained -o publish/app
+
+      - name: Publish the command-line runner (single file)
+        run: dotnet publish src/InputConfig.Cli/InputConfig.Cli.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/cli
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/app/* -DestinationPath InputConfig-win-x64.zip
+          Compress-Archive -Path publish/cli/* -DestinationPath inputconfig-cli-win-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InputConfig-windows-x64
+          path: |
+            windows/InputConfig-win-x64.zip
+            windows/inputconfig-cli-win-x64.zip
