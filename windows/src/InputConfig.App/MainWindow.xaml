@@ -1,0 +1,54 @@
+<Window
+    x:Class="InputConfigApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="16" ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Preset list -->
+        <Grid Grid.Column="0" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Presets" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <ListView Grid.Row="1" x:Name="PresetList" SelectionChanged="PresetList_SelectionChanged" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="New" Click="NewPreset_Click" />
+                <Button Content="Import" Click="Import_Click" />
+                <Button Content="Export" Click="Export_Click" />
+                <Button Content="Delete" Click="DeletePreset_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Editor -->
+        <Grid Grid.Column="1" RowSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="NameBox" PlaceholderText="Preset name" LostFocus="NameBox_LostFocus" />
+                <ToggleSwitch Grid.Column="1" x:Name="ActiveSwitch" OnContent="Active" OffContent="Inactive" Toggled="ActiveSwitch_Toggled" />
+            </Grid>
+            <TextBlock Grid.Row="1" x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" />
+            <ListView Grid.Row="2" x:Name="RowList" SelectionMode="Single" />
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+                <Button Content="Add row" Click="AddRow_Click" />
+                <Button Content="Remove row" Click="RemoveRow_Click" />
+            </StackPanel>
+            <TextBox Grid.Row="4" x:Name="LogBox" Height="90" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" PlaceholderText="Messages appear here" />
+        </Grid>
+    </Grid>
+</Window>
